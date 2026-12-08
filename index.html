@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Canlı laboratoriya — Şəbəkənin qorunma vasitələri</title>
+  <style>
+    :root{--bg:#08121e;--panel:#0f2031;--line:#27435c;--text:#edf4fa;--muted:#a9bac9;--teal:#64e4c4;--blue:#81b9ff;--amber:#ffc978;--red:#ff9494;--green:#99e8b1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#163449 0,transparent 32rem),var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+    .shell{width:min(1050px,calc(100% - 32px));margin:auto}.top{padding:48px 0 22px}.eyebrow{color:var(--teal);text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:.78rem}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;letter-spacing:-.04em;margin:12px 0}h2{font-size:1.55rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}.lead{max-width:800px;color:var(--muted);font-size:1.08rem}.pill{display:inline-block;margin-top:12px;padding:6px 10px;border:1px solid #45647a;border-radius:99px;color:#d5e2ec;font-size:.8rem}
+    .notice{margin:16px 0;padding:16px 18px;border:1px solid rgba(255,201,120,.45);border-radius:14px;background:rgba(117,75,22,.16);color:#ecd4a9}.notice strong{color:#ffe1a6}
+    section{padding:20px 0}.card{background:linear-gradient(145deg,rgba(15,32,49,.98),rgba(10,24,37,.98));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 45px rgba(0,0,0,.2)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:16px}.step{padding:15px;border:1px solid var(--line);border-radius:14px;background:#0b1a29}.num{color:var(--teal);font-size:.76rem;font-weight:800;letter-spacing:.12em}.step p{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.codebox{margin:11px 0 0;border:1px solid #29445b;border-radius:13px;background:#06101a;overflow:hidden}.codehead{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;color:#91a9bc;background:#0c1c2b;border-bottom:1px solid #20394f;font-size:.79rem}.copy{border:1px solid #3a5971;border-radius:7px;padding:4px 8px;color:#d5e4ee;background:#12283b;cursor:pointer}.copy:hover{border-color:var(--teal)}pre{margin:0;padding:14px;overflow:auto;color:#c5f2df;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+    .small{font-size:.86rem;color:var(--muted)}code{color:#9af0d9;background:#071521;border:1px solid #203d52;border-radius:5px;padding:2px 5px;font:.88em ui-monospace,Consolas,monospace}
+    .expected{padding:12px 14px;border-left:3px solid var(--green);background:rgba(40,96,62,.14);border-radius:0 10px 10px 0;color:#c7e4cf;font-size:.89rem;margin-top:9px}
+    .run{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;margin:15px 0}.badge{display:grid;place-items:center;width:38px;height:38px;border:1px solid #347565;border-radius:11px;color:var(--teal);background:#102e32;font-weight:800}.run p{color:var(--muted);margin:3px 0}
+    .result{padding:13px 15px;border-left:3px solid var(--blue);background:rgba(42,83,131,.16);border-radius:0 10px 10px 0;color:#cfdef0;margin:12px 0}.tablewrap{overflow:auto}table{width:100%;min-width:640px;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:#9eb3c5;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}td{color:#d2dfe9}.green{color:var(--green);font-weight:700}.red{color:var(--red);font-weight:700}.blue{color:var(--blue);font-weight:700}
+    .download{display:inline-flex;margin:8px 0;padding:12px 15px;border-radius:11px;background:linear-gradient(100deg,var(--teal),#a1ebbb);color:#092018;text-decoration:none;font-weight:800}.download:hover{filter:brightness(1.06)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding-left:18px;color:var(--muted)}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#b0f5e6}.foot{padding:24px 0 45px;color:#8499aa;border-top:1px solid #1d3348;margin-top:18px;font-size:.84rem}
+    @media(max-width:780px){.steps,.two{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps,.two,.sources{grid-template-columns:1fr}.card{padding:17px}.run{grid-template-columns:34px 1fr}.badge{width:32px;height:32px}}
+    @media print{body{background:#fff;color:#182531;font-size:10pt}.card,.step,.codebox{background:#fff;color:#182531;box-shadow:none;border-color:#bbc7d0}.lead,.small,.step p,.run p,td{color:#40515f}pre{color:#163d32;background:#f4f7f8}.copy,.download{display:none}section{break-inside:avoid}.notice{background:#fff8e8;color:#5a4524}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="eyebrow">NETDEF · canlı mini-laboratoriya</div>
+    <h1>Alətləri danışma — işləyərkən göstər.</h1>
+    <p class="lead">Bu runbook səni real UFW firewall, Squid proxy, Suricata IDS və ClamAV skanından keçirir. Sınaqlar yalnız öz virtual maşınında, host-only şəbəkədə aparılır.</p>
+    <span class="pill">Təxminən 5–7 dəqiqəlik nümayiş · Ubuntu VM + Windows host</span>
+    <div class="notice"><strong>Vacib:</strong> HTML təkbaşına əməliyyat sisteminin firewall və antivirusunu idarə edə bilməz. Burada əmrləri ayrıca Ubuntu VM-də işə salırsan; bu səhifə canlı sınağı addım-addım yönləndirir. Quraşdırma skripti UFW qaydalarını sıfırlayır və Squid konfiqurasiyasını əvəz edir — onu yalnız yeni, disposable VM-də işlət.</div>
+    <a class="download" href="setup_netdef_lab_ubuntu.sh" download>Ubuntu VM üçün quraşdırma skriptini götür ↓</a>
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>1. Lab-ı əvvəlcədən hazırla</h2>
+      <div class="steps">
+        <div class="step"><div class="num">ƏVVƏL</div><h3>Ubuntu VM yarat</h3><p>VirtualBox-da yeni Ubuntu virtual maşını qur. Quraşdırma və yeniləmə üçün NAT adapteri ola bilər.</p></div>
+        <div class="step"><div class="num">ŞƏBƏKƏ</div><h3>Host-only qoş</h3><p>Host-only adapter əlavə et. Lab sınağına başlamazdan əvvəl NAT adapterini söndür.</p></div>
+        <div class="step"><div class="num">QURAŞDIR</div><h3>Skripti işə sal</h3><p>Skripti VM-ə köçür, interfeys və subnet suallarına cavab ver, davam etmək üçün <code>LAB</code> yaz.</p></div>
+        <div class="step"><div class="num">MƏŞQ ET</div><h3>Əvvəlcədən sına</h3><p>VM IP-sini qeyd et. Aşağıdakı Windows əmrlərini təqdimatdan əvvəl yoxla.</p></div>
+      </div>
+      <p class="small">Skript UFW, Squid, Suricata, ClamAV və lokal test serveri qurur; sınaq qaydası və EICAR test faylı yaradır. EICAR real virus deyil, antivirus reaksiyası üçün test faylıdır. <a href="https://www.eicar.org/download-anti-malware-testfile/" target="_blank" rel="noreferrer">EICAR mənbəsi</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>2. Real trafik sınaqları</h2>
+      <p class="small">Nümunələrdə <code>192.168.56.101</code> yerinə skriptin göstərdiyi Ubuntu VM IP-sini yaz. Əmrləri Windows PowerShell-də işə sal.</p>
+      <div class="two">
+        <div><h3>A. Firewall: birbaşa giriş rədd edilir</h3>
+          <div class="codebox"><div class="codehead"><span>Windows PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code>curl.exe --connect-timeout 3 http://192.168.56.101:8000/allowed.txt</code></pre></div>
+          <div class="expected">Gözlənilən: bağlantı uğursuz olur. UFW host-only subnet-dən 8000/tcp girişini rədd edir. VM-də <code>sudo ufw status numbered</code> ilə qaydanı göstər.</div>
+        </div>
+        <div><h3>B. Proxy: icazəli sorğu</h3>
+          <div class="codebox"><div class="codehead"><span>Windows PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code>curl.exe -i --proxy http://192.168.56.101:3128 http://127.0.0.1:8000/allowed.txt</code></pre></div>
+          <div class="expected">Gözlənilən: <code>200 OK</code> və <code>NETDEF LAB: allowed response</code>. Müştəri Squid-ə çatır; Squid lokal test serverinə ayrıca sorğu göndərir.</div>
+        </div>
+        <div><h3>C. Proxy ACL: yol bloklanır</h3>
+          <div class="codebox"><div class="codehead"><span>Windows PowerShell</span><button class="copy" type="button">Kopyala</button></div><pre><code>curl.exe -i --proxy http://192.168.56.101:3128 http://127.0.0.1:8000/blocked.txt</code></pre></div>
+          <div class="expected">Gözlənilən: Squid <code>403 Forbidden</code> qaytarır. VM-də <code>sudo tail -f /var/log/squid/access.log</code> açıq saxla və <code>TCP_DENIED/403</code> sətrini göstər.</div>
+        </div>
+        <div><h3>D. Antivirus: EICAR skanı</h3>
+          <div class="codebox"><div class="codehead"><span>Ubuntu VM</span><button class="copy" type="button">Kopyala</button></div><pre><code>sudo clamscan --infected /opt/netdef-lab/eicar.com</code></pre></div>
+          <div class="expected">Gözlənilən: ClamAV <code>Eicar-Signature FOUND</code> göstərir. Faylı işə salma və <code>--remove</code> parametrini işlətmə.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>3. IDS alert-ini canlı göstər</h2>
+      <p>Quraşdırma skripti Suricata üçün <code>/blocked</code> mətnini axtaran zərərsiz lab qaydası yaradır. Bu, sensorun paketi görüb qayda ilə uyğunlaşmasını göstərir; real zərərli fəaliyyət aşkarlanması deyil.</p>
+      <div class="run"><div class="badge">1</div><div><h3>Suricata-nı Host-only interfeysdə başlat</h3><p>Skriptdə göstərilən interfeys adını istifadə et. Terminal açıq qalsın.</p>
+        <div class="codebox"><div class="codehead"><span>Ubuntu VM · Terminal 1</span><button class="copy" type="button">Kopyala</button></div><pre><code>sudo suricata -c /etc/suricata/suricata.yaml -i enp0s8 -S /etc/suricata/rules/netdef-lab.rules -l /var/log/suricata/netdef-lab</code></pre></div>
+        <p class="small"><code>enp0s8</code>-i öz Host-only interfeys adınla əvəz et. Suricata <code>-i</code> ilə interfeysi dinləyir; <code>-S</code> lab qaydasını yükləyir.</p>
+      </div></div>
+      <div class="run"><div class="badge">2</div><div><h3>Alert logunu aç</h3><p>Başqa Ubuntu terminalında alertləri canlı izlə.</p>
+        <div class="codebox"><div class="codehead"><span>Ubuntu VM · Terminal 2</span><button class="copy" type="button">Kopyala</button></div><pre><code>sudo tail -f /var/log/suricata/netdef-lab/fast.log</code></pre></div>
+      </div></div>
+      <div class="run"><div class="badge">3</div><div><h3>Bloklanan sorğunu Windows-dan göndər</h3><p>Yuxarıdakı <code>/blocked.txt</code> curl əmrini təkrar işə sal.</p>
+        <div class="result">Suricata terminalında “NETDEF LAB: blocked-path request observed” alert-i görünməlidir. Squid sorğunu 403 ilə rədd edir, Suricata isə eyni trafikə dair xəbərdarlıq yazır.</div>
+      </div></div>
+      <div class="notice"><strong>IDS və IPS fərqi:</strong> bu sınaqda Suricata passiv müşahidə edir və alert verir. Canlı paketi dayandırmaq üçün inline IPS rejimi ayrıca qurulmalıdır. Passiv dinləmə bloklama nümayişi sayılmır. <a href="https://docs.suricata.io/en/latest/manpages/suricata.html" target="_blank" rel="noreferrer">Suricata CLI sənədi</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>4. Auditoriyada 5 dəqiqəlik axın</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Vaxt</th><th>Sən nə edirsən?</th><th>Müəllimin gördüyü real nəticə</th></tr></thead>
+        <tbody>
+          <tr><td>0:00</td><td>Host-only sxemini göstərirsən.</td><td>İzolyasiya edilmiş VM və nəzarət qatları.</td></tr>
+          <tr><td>0:45</td><td>Port 8000-ə birbaşa curl sorğusu.</td><td class="red">UFW bağlantını rədd edir.</td></tr>
+          <tr><td>1:30</td><td>Proxy ilə <code>allowed.txt</code> istəyirsən.</td><td class="green">Squid sorğunu ötürür; 200 OK.</td></tr>
+          <tr><td>2:15</td><td>Proxy ilə <code>blocked.txt</code> istəyirsən.</td><td class="red">Squid ACL 403 verir; access.log bunu təsdiqləyir.</td></tr>
+          <tr><td>3:00</td><td>Eyni sorğu zamanı Suricata alert-ini göstərirsən.</td><td class="blue">IDS trafiki görür və lab qaydasına uyğun alert yazır.</td></tr>
+          <tr><td>4:00</td><td>EICAR test faylını ClamAV ilə skan edirsən.</td><td class="blue">Antimalware skanı test imzasını tapır.</td></tr>
+          <tr><td>4:45</td><td>Dörd nəticəni müqayisə edirsən.</td><td>Firewall bağlantını bloklayır; proxy sorğunu süzür; IDS xəbər verir; AV faylı yoxlayır.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="result"><b>Əsas nəticə:</b> hər alət fərqli obyektə baxır. Birinin qərarı digərinin işi deyil; loglar isə qərar üçün sübut verir.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Rəsmi mənbələr</h2>
+      <ul class="sources">
+        <li><a href="https://www.eicar.org/download-anti-malware-testfile/" target="_blank" rel="noreferrer">EICAR</a> — test faylının məqsədi və təhlükəsizliyi.</li>
+        <li><a href="https://docs.clamav.net/manual/Usage/Scanning.html" target="_blank" rel="noreferrer">ClamAV</a> — clamscan ilə fayl yoxlaması.</li>
+        <li><a href="https://docs.suricata.io/en/latest/manpages/suricata.html" target="_blank" rel="noreferrer">Suricata</a> — interfeys, qayda faylı və log parametrləri.</li>
+        <li><a href="https://wiki.squid-cache.org/SquidFaq/SquidAcl" target="_blank" rel="noreferrer">Squid ACL</a> — qayda ardıcıllığı və uyğunlaşdırma.</li>
+        <li><a href="https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html" target="_blank" rel="noreferrer">Ubuntu UFW manualı</a> — firewall qaydalarının idarəsi.</li>
+      </ul>
+    </div>
+  </section>
+  <footer class="foot">NETDEF · Tədris laboratoriyası. Yalnız öz virtual maşınında və icazəli, izolyasiya olunmuş şəbəkədə işlət.</footer>
+</main>
+<script>
+  document.querySelectorAll('.copy').forEach(function(button){
+    button.addEventListener('click',async function(){
+      const text=button.closest('.codebox').querySelector('code').innerText;
+      try{await navigator.clipboard.writeText(text);button.textContent='Kopyalandı'}
+      catch{button.textContent='Mətni seçib kopyala'}
+      setTimeout(function(){button.textContent='Kopyala'},1600);
+    });
+  });
+</script>
+</body>
+</html>
+
